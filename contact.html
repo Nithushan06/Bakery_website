@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Baker Best</title>
+    <meta name="description" content="Contact Baker Best bakery.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Reenie+Beanie&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+     <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-bread"></div>
+            <div class="loader-crumb"></div>
+        </div>
+    </div>
+
+    <!-- Enhanced Animated Dots Background -->
+    <div class="dots-background">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+    
+    <!-- Smoke Effect -->
+    <div class="smoke" id="smokeContainer"></div>
+    
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <div class="logo-container">
+                <img src="images/logo.jpg" alt="Baker Best Logo" class="logo-image">
+                <a class="logo" href="index.html">Baker Best Bakery</a>
+            </div>
+           
+            <button id="navToggle" aria-expanded="false" aria-controls="mainNav" class="nav-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav" class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-history"></i> About</a></li>
+                    <li><a href="menu.php"><i class="fas fa-utensils"></i> Menu</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="order.php"><i class="fas fa-shopping-cart"></i> Order Online</a></li>
+                    <li><a href="contact.html" class="active"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <h1 class="handwritten">Contact Us</h1>
+        <p class="lead"> we'd love to hear from you.</p>
+
+        <!-- Message Display Area -->
+        <div id="formMessage"></div>
+
+        <!-- Contact Form -->
+        <form id="contactForm">
+            <div class="form-grid">
+                <label for="name">
+                    <i class="fas fa-user"></i> Full name *
+                </label>
+                <input id="name" name="name" type="text" required placeholder="Enter your full name">
+
+                <label for="email">
+                    <i class="fas fa-envelope"></i> Email *
+                </label>
+                <input id="email" name="email" type="email" required placeholder="Enter your email address">
+
+                <label for="subject">
+                    <i class="fas fa-tag"></i> Subject *
+                </label>
+                <input id="subject" name="subject" type="text" required placeholder="Enter message subject">
+
+                <label for="message">
+                    <i class="fas fa-comment"></i> Message *
+                </label>
+                 <textarea id="message" name="message" placeholder="Enter your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+        </form>
+
+        <!-- Contact Information & Map -->
+        <div class="contact-grid">
+            <!-- Contact Details -->
+            <div class="contact-details">
+                <h2><i class="fas fa-store"></i> Visit Our Bakery</h2>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3><i class="fas fa-location-dot"></i> Our Location</h3>
+                        <p>Kopay Junction,<br>Jaffna,<br>Sri Lanka.</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3><i class="fas fa-phone-volume"></i> Phone Number</h3>
+                        <p><i class="fas fa-mobile-alt"></i> Mobile: +94 11 234 5678<br>
+                           <i class="fas fa-phone-alt"></i> Landline: +94 77 123 4567</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3><i class="fas fa-at"></i> Email Address</h3>
+                        <p><i class="fas fa-inbox"></i> contact@bakerbest.lk<br>
+                           <i class="fas fa-shopping-bag"></i> orders@bakerbest.lk</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="contact-text">
+                        <h3><i class="fas fa-browser"></i> Website</h3>
+                        <p><i class="fas fa-link"></i> www.bakerbest.lk</p>
+                    </div>
+                </div>
+
+                <!-- Business Hours -->
+                <div class="business-hours">
+                    <h3><i class="fas fa-clock"></i> Business Hours</h3>
+                    <ul class="hours-list">
+                        <li>
+                            <span class="day">
+                                <i class="far fa-calendar"></i> Monday - Friday
+                            </span>
+                            <span class="time">7:00 AM - 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">
+                                <i class="far fa-calendar-check"></i> Saturday
+                            </span>
+                            <span class="time">7:00 AM - 9:00 PM</span>
+                        </li>
+                         <li>
+                            <span class="day">
+                                <i class="far fa-calendar-check"></i> Sunday
+                            </span>
+                            <span class="time">7:00 AM - 8:00 PM</span>
+                        </li>
+                        <li>
+                            <span class="day">
+                                <i class="fas fa-calendar-star"></i> Public Holidays
+                            </span>
+                            <span class="time">8:00 AM - 7:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3945.724834911278!2d80.028174075054!3d9.685101290343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3aff561a13a4e7ad%3A0x5d5e5e5e5e5e5e5e!2sKopay%20Junction%2C%20Jaffna!5e0!3m2!1sen!2slk!4v1699876543210!5m2!1sen!2slk" 
+                    class="map-frame"
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Baker Best Location - Kopay Junction, Jaffna">
+                </iframe>
+                <div style="padding: 15px; background: linear-gradient(135deg, #1A1A1A, #252525); text-align: center; border-top: 1px solid #333333;">
+                    <p style="margin: 0; color: #FFD700; font-size: 1.1rem;">
+                        <i class="fas fa-map-pin"></i> <strong>Baker Best Bakery</strong><br>
+                        <i class="fas fa-location-crosshairs"></i> Kopay Junction, Jaffna
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Contact Info -->
+        <div class="contact-info">
+            <h2><i class="fas fa-star"></i> Why Visit Baker Best?</h2>
+            <p><i class="fas fa-bread-slice"></i> <strong>Freshly Baked Daily</strong> - Our breads and pastries are made fresh every morning</p>
+            <p><i class="fas fa-birthday-cake"></i> <strong>Custom Cakes</strong> - Order personalized cakes for your special occasions</p>
+            <p><i class="fas fa-parking"></i> <strong>Easy Parking</strong> - Convenient parking available right outside</p>
+            <p><i class="fas fa-home"></i> <strong>Cozy Atmosphere</strong> - Perfect place to enjoy coffee and baked goods</p>
+            <p><i class="fas fa-wifi"></i> <strong>Free WiFi</strong> available for all customers!</p>
+            <p style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #333333; color: #AAAAAA; font-size: 0.9rem;">
+                <i class="fas fa-info-circle"></i> We also offer catering services for events and special occasions. Contact us for more details!
+            </p>
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+   <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Baker Best</h3>
+                    <p>Freshly baked happiness every day since 2004</p>
+                    
+                    <!-- Social Media Icons -->
+                    <div class="social-media-panel">
+                        <h4>Follow Our Journey</h4>
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com" class="social-icon" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com" class="social-icon" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.twitter.com" class="social-icon" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.youtube.com" class="social-icon" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://www.pinterest.com" class="social-icon" aria-label="Pinterest">
+                                <i class="fab fa-pinterest-p"></i>
+                            </a>
+                            <a href="https://www.tiktok.com" class="social-icon" aria-label="TikTok">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://www.linkedin.com" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.whatsapp.com" class="social-icon" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-history"></i> About Us</a></li>
+                        <li><a href="menu.php"><i class="fas fa-utensils"></i> Menu</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                        <li><a href="order.php"><i class="fas fa-shopping-cart"></i> Order Online</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Kopay Junction, Jaffna, Sri Lanka.</p>
+                        <p><i class="fas fa-phone"></i> +94 70 486 3454</p>
+                        <p><i class="fas fa-phone"></i> 021 223 1146</p>
+                        <p><i class="fas fa-globe"></i> www.bakerbest.lk</p>
+                        <p><i class="fas fa-envelope"></i> info@bakerbest.lk</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <ul>
+                        <li><i class="fas fa-clock"></i> Monday - Friday: 7am - 8pm</li>
+                        <li><i class="fas fa-clock"></i> Saturday: 7am - 9pm</li>
+                        <li><i class="fas fa-clock"></i> Sunday: 7am - 8pm</li>
+                        <li><i class="fas fa-clock"></i> Holidays: 8am - 7pm</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Awards & Recognition</h3>
+                    <ul>
+                        <li><i class="fas fa-trophy"></i> Best Bakery 2023 - Jaffna</li>
+                        <li><i class="fas fa-shield-alt"></i> Food Safety Certified</li>
+                        <li><i class="fas fa-star"></i> 5-Star Hygiene Rating</li>
+                        <li><i class="fas fa-award"></i> Customer Choice Award 2024</li>
+                        <li><i class="fas fa-medal"></i> Sustainable Business Award</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2004-2025 Baker Best Artisan Bakery. All rights reserved. | Crafted with <i class="fas fa-heart"></i> in Jaffna</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #AAAAAA;">
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-lock"></i> Privacy Policy</a> | 
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-file-contract"></i> Terms of Service</a> | 
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-sitemap"></i> Sitemap</a> |
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Enhanced Loading Animation
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                loadingOverlay.style.opacity = '0';
+                setTimeout(function() {
+                    loadingOverlay.style.display = 'none';
+                    // Initialize animations after loading
+                    initContactAnimations();
+                }, 500);
+            }, 1200);
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Contact Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.classList.add('loading');
+            submitBtn.disabled = true;
+            
+            // Clear previous messages
+            formMessage.className = '';
+            formMessage.style.display = 'none';
+            
+            // Simulate API call (in real implementation, this would be AJAX)
+            setTimeout(() => {
+                // Get form data
+                const formData = new FormData(this);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const subject = formData.get('subject');
+                const message = formData.get('message');
+                
+                // Simple validation
+                if (!name || !email || !subject || !message) {
+                    // showNotification('Please fill in all required fields.', 'error');
+                    
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.classList.remove('loading');
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                // Show success
+                formMessage.innerHTML = `
+                    <i class="fas fa-check-circle"></i> 
+                    <strong>Thank you, ${name}!</strong> 
+                    Your message has been sent successfully. We'll get back to you within 24 hours.
+                `;
+                formMessage.className = 'success';
+                formMessage.style.display = 'block';
+                
+                // Add animation to success message
+                formMessage.classList.add('success-animation');
+                
+                // Reset form
+                this.reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                
+                // Show notification
+                showNotification('Message sent successfully! We\'ll contact you soon.', 'success');
+                
+                // Scroll to message
+                formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Remove animation class after animation completes
+                setTimeout(() => {
+                    formMessage.classList.remove('success-animation');
+                }, 500);
+                
+            }, 1500);
+        });
+
+        // Show notification function
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type === 'error' ? 'error' : ''}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Initialize contact animations
+        function initContactAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Observe contact items
+            const contactItems = document.querySelectorAll('.contact-item, .contact-info, #contactForm');
+            contactItems.forEach(item => observer.observe(item));
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            this.setAttribute('aria-expanded', nav.classList.contains('active'));
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.getElementById('navToggle');
+            
+            if (!nav.contains(e.target) && !toggle.contains(e.target) && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Create smoke particles
+        function createSmokeParticles() {
+            const smokeContainer = document.getElementById('smokeContainer');
+            if (!smokeContainer) return;
+            
+            // Clear existing particles
+            smokeContainer.innerHTML = '';
+            
+            // Create smoke particles
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'smoke-particle';
+                
+                // Random properties
+                const size = Math.random() * 80 + 40;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 8 + 12;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${left}%;
+                    animation-delay: ${delay}s;
+                    animation-duration: ${duration}s;
+                `;
+                
+                smokeContainer.appendChild(particle);
+            }
+        }
+
+        // Initialize smoke particles
+        createSmokeParticles();
+        setInterval(createSmokeParticles, 20000);
+
+        // Add current year to footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.footer-bottom p');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2025', new Date().getFullYear());
+            }
+            
+            // Add animation delays to contact items
+            setTimeout(() => {
+                document.querySelectorAll('.contact-item').forEach((item, index) => {
+                    item.style.animationDelay = `${index * 0.1}s`;
+                });
+            }, 500);
+        });
+
+        // Form validation on input
+        document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.checkValidity()) {
+                    this.style.borderColor = '#4CAF50';
+                } else {
+                    this.style.borderColor = '#F44336';
+                }
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.borderColor = '#333333';
+            });
+        });
+
+        // Keyboard navigation for form
+        document.addEventListener('keydown', function(e) {
+            const formInputs = document.querySelectorAll('#contactForm input, #contactForm textarea');
+            const currentInput = document.activeElement;
+            const currentIndex = Array.from(formInputs).indexOf(currentInput);
+            
+            if (e.key === 'Enter' && e.target.type !== 'submit' && e.target.type !== 'textarea') {
+                e.preventDefault();
+                if (currentIndex < formInputs.length - 1) {
+                    formInputs[currentIndex + 1].focus();
+                }
+            }
+        });
+
+        // Map interaction enhancement
+        const mapContainer = document.querySelector('.map-container');
+        if (mapContainer) {
+            mapContainer.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            mapContainer.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        }
+
+        // Contact item hover effects
+        document.querySelectorAll('.contact-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const icon = this.querySelector('.contact-icon');
+                icon.style.transform = 'scale(1.1) rotate(5deg)';
+                icon.style.transition = 'transform 0.3s ease';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                const icon = this.querySelector('.contact-icon');
+                icon.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>

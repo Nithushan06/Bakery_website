@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baker Best — Premium Artisan Bakery</title>
+    <meta name="description" content="Baker Best - Award-winning artisan bakery offering fresh breads, pastries, and custom cakes. Visit us in Jaffna or order online for delivery.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Reenie+Beanie&family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <style>
+        /* Additional Styles for Chef Section */
+        .chef-highlight {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(18, 18, 18, 0.95), rgba(30, 30, 30, 0.95));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chef-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        
+        .chef-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .chef-card {
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid #333;
+        }
+        
+        .chef-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+            border-color: #D4AF37;
+        }
+        
+        .chef-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: linear-gradient(135deg, #D4AF37, #B8860B);
+            color: #121212;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .chef-image {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .chef-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .chef-card:hover .chef-image img {
+            transform: scale(1.1);
+        }
+        
+        .chef-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            padding: 20px;
+            color: white;
+        }
+        
+        .chef-overlay h4 {
+            color: #FFD700;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .chef-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .chef-info {
+            padding: 25px;
+        }
+        
+        .chef-info h3 {
+            color: #D4AF37;
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .chef-title {
+            color: #AAAAAA;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .chef-bio {
+            color: #CCCCCC;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .chef-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .specialty-tag {
+            background: rgba(212, 175, 55, 0.1);
+            color: #D4AF37;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .chef-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .chef-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #D4AF37;
+            transition: all 0.3s ease;
+        }
+        
+        .chef-social a:hover {
+            background: #D4AF37;
+            color: #121212;
+            transform: translateY(-3px);
+        }
+        
+        .executive-chef .chef-badge {
+            background: linear-gradient(135deg, #FFD700, #D4AF37);
+        }
+        
+        .head-pastry-chef .chef-badge {
+            background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+        }
+        
+        .master-baker .chef-badge {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+        }
+        
+        .view-all-team {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* Responsive Chef Section */
+        @media (max-width: 768px) {
+            .chef-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .chef-image {
+                height: 250px;
+            }
+            
+            .chef-info {
+                padding: 20px;
+            }
+        }
+        /* இதை உங்கள் style-ல add பண்ணவும் */
+.card-image, .chef-image img {
+    position: static !important; /* அல்லது relative */
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+}
+
+/* Overflow issue fix */
+.chef-image {
+    position: relative;
+    height: 300px;
+    overflow: visible !important; /* hidden-ஐ மாற்றவும் */
+}
+
+/* Image container-க்கு clearfix add பண்ணவும் */
+.image-container {
+    position: relative;
+    display: block;
+    clear: both;
+}
+    </style>
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader">
+            <div class="loader-bread"></div>
+            <div class="loader-crumb"></div>
+        </div>
+    </div>
+
+    <!-- Enhanced Animated Dots Background -->
+    <div class="dots-background">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+    
+    <!-- Smoke Effect -->
+    <div class="smoke" id="smokeContainer"></div>
+    
+    <!-- Promotion Banner -->
+    <!-- <div class="promotion-banner">
+        <div class="container promotion-content">
+            <span class="promotion-tag">🎉 Special Offer</span>
+            <span class="promotion-text">Buy any cake & get 6 premium cupcakes FREE! Limited time only.</span>
+            <a href="order.php" class="promotion-cta">Order Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div> -->
+
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" role="banner">
+        <div class="container header-inner">
+            <div class="logo-container">
+                <img src="images/logo.jpg" alt="Baker Best Logo - Artisan Bakery in Jaffna" class="logo-image">
+                <a class="logo" href="index.html">Baker Best Bakery</a>
+            </div>
+           
+            <button id="navToggle" aria-expanded="false" aria-controls="mainNav" class="nav-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav id="mainNav" class="main-nav" role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-history"></i> About</a></li>
+                    <li><a href="menu.php"><i class="fas fa-utensils"></i> Menu</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="order.php"><i class="fas fa-shopping-cart"></i> Order Online</a></li>
+                    <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-label="Welcome to Baker Best Bakery">
+            <div class="hero-overlay">
+                <div class="container hero-content">
+                    <h1 class="handwritten">Artisan Baked with Passion</h1>
+                    <p class="lead">Since 2004, we've been crafting exceptional breads, pastries, and cakes using traditional techniques and the finest local ingredients.</p>
+                    <p><a class="cta" href="order.php">
+                        <i class="fas fa-shopping-bag"></i> Order Fresh Today
+                    </a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Counter Section -->
+        <section class="counter-section" aria-labelledby="counter-title">
+            <div class="container">
+                <h2 id="counter-title" class="counter-title">Our Baking Legacy</h2>
+                <p class="counter-subtitle">Two decades of excellence, one loaf at a time</p>
+                <div class="counter-container">
+                    <div class="counter-item">
+                        <div class="counter-number" data-count="5000">0</div>
+                        <p>Happy Families</p>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-count="12500">0</div>
+                        <p>Fresh Loaves</p>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-count="3800">0</div>
+                        <p>Custom Cakes</p>
+                    </div>
+                    <div class="counter-item">
+                        <div class="counter-number" data-count="21">0</div>
+                        <p>Years Serving</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Highlights Section -->
+        <section class="highlights" aria-labelledby="highlights">
+            <div class="container">
+                <h2 id="highlights" class="section-title">Signature Creations</h2>
+                <p class="counter-subtitle" style="margin-bottom: 50px;">Handcrafted excellence in every bite</p>
+                <div class="grid-3">
+                   <article class="card" data-category="bread">
+                       <div class="seasonal-badge">Fresh Daily</div>
+                       <img src="images/br15.jpg" alt="Freshly baked artisan sourdough bread with golden crust" class="card-image">
+                       <div class="card-content">
+                           <h3><i class="fas fa-bread-slice"></i> Artisan Breads</h3>
+                           <p>Start your day with warm, crusty sourdough, flaky croissants, and traditional loaves baked fresh every morning using century-old techniques.</p>
+                           <div style="margin-top: 15px;">
+                               <span class="price">From Rs. 450</span>
+                           </div>
+                       </div>
+                   </article>
+
+                   <article class="card" data-category="cake">
+                       <div class="seasonal-badge">Best Seller</div>
+                       <img src="images/cak14.jpg" alt="Elegant three-tier wedding cake with gold decorations" class="card-image">
+                       <div class="card-content">
+                           <h3><i class="fas fa-birthday-cake"></i> Celebration Cakes</h3>
+                           <p>Custom-designed masterpieces for weddings, birthdays, and special events. Every cake tells a story of flavor and craftsmanship.</p>
+                           <div style="margin-top: 15px;">
+                               <span class="price">From Rs. 3,500</span>
+                           </div>
+                       </div>
+                   </article>
+
+                   <article class="card" data-category="pastry">
+                       <div class="seasonal-badge">French Style</div>
+                       <img src="images/pa1.jpg" alt="Assortment of delicate French pastries and éclairs" class="card-image">
+                       <div class="card-content">
+                           <h3><i class="fas fa-cookie-bite"></i> French Patisserie</h3>
+                           <p>Exquisite selection of éclairs, macarons, and delicate pastries crafted with premium butter and traditional French techniques.</p>
+                           <div style="margin-top: 15px;">
+                               <span class="price">From Rs. 280</span>
+                           </div>
+                       </div>
+                   </article>
+                </div>
+                <div style="text-align: center; margin-top: 40px;">
+                    <a href="menu.php" class="cta" style="padding: 12px 30px; font-size: 1rem;">
+                        <i class="fas fa-book-open"></i> View Full Menu
+                    </a>
+                </div>
+            </div>
+        </section>
+
+       
+
+        <!-- Testimonials Section -->
+        <section class="testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <h2 id="testimonials-title" class="testimonials-title">Our Customers' Love</h2>
+                <p class="testimonials-subtitle">What our community says about us</p>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"The sourdough bread here is absolutely incredible! Crispy crust, soft interior - just like the bread I had in Paris. My family insists on Baker Best for all our celebrations."</p>
+                            <div class="testimonial-author">- Priya Menon</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="testimonial-text">"Our wedding cake was beyond expectations! Not only beautiful but tasted heavenly. The team worked closely with us to create exactly what we wanted. Highly recommended!"</p>
+                            <div class="testimonial-author">- Kumar & Family</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="testimonial-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="testimonial-text">"I've been coming here for 10 years. The consistency and quality never disappoint. Their croissants are the best in Jaffna - flaky, buttery perfection every single time."</p>
+                            <div class="testimonial-author">- Dr. Arjun Raj</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview -->
+        <section class="about-preview" aria-labelledby="aboutpreview">
+            <div class="container">
+                <h2 id="aboutpreview" class="section-title">Our Story & History</h2>
+                <p style="max-width: 800px; margin: 0 auto 25px; color: #F5F5F5; font-size: 1.2rem; line-height: 1.7;">
+                    Founded in 2004 by master baker Mr. Suresh Kumar, Baker Best began as a small neighborhood bakery 
+                    with a big dream: to bring authentic, artisanal baking back to Jaffna. Our story is one of passion, 
+                    perseverance, and commitment to quality. What started with one oven has grown into Jaffna's most 
+                    beloved bakery, with a team of award-winning chefs crafting edible masterpieces daily.
+                </p>
+                <p style="margin-bottom: 30px; color: #AAAAAA; font-size: 1.1rem;">
+                    From humble beginnings to becoming an award-winning establishment, every chapter has been 
+                    written with flour, passion, and dedication.
+                </p>
+                <a href="about.html" class="link" style="font-size: 1.2rem; padding: 12px 30px; border: 2px solid #D4AF37; border-radius: 25px;">
+                    <i class="fas fa-book"></i> Discover Our Complete Journey
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Baker Best</h3>
+                    <p>Freshly baked happiness every day since 2004</p>
+                    
+                    <!-- Social Media Icons -->
+                    <div class="social-media-panel">
+                        <h4>Follow Our Journey</h4>
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com" class="social-icon" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com" class="social-icon" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.twitter.com" class="social-icon" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://www.youtube.com" class="social-icon" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://www.pinterest.com" class="social-icon" aria-label="Pinterest">
+                                <i class="fab fa-pinterest-p"></i>
+                            </a>
+                            <a href="https://www.tiktok.com" class="social-icon" aria-label="TikTok">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                            <a href="https://www.linkedin.com" class="social-icon" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://www.whatsapp.com" class="social-icon" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-history"></i> About Us</a></li>
+                        <li><a href="menu.php"><i class="fas fa-utensils"></i> Menu</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                        <li><a href="order.php"><i class="fas fa-shopping-cart"></i> Order Online</a></li>
+                        <li><a href="contact.html"><i class="fas fa-phone"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Kopay Junction, Jaffna, Sri Lanka.</p>
+                        <p><i class="fas fa-phone"></i> +94 70 486 3454</p>
+                        <p><i class="fas fa-phone"></i> 021 223 1146</p>
+                        <p><i class="fas fa-globe"></i> www.bakerbest.lk</p>
+                        <p><i class="fas fa-envelope"></i> info@bakerbest.lk</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <ul>
+                        <li><i class="fas fa-clock"></i> Monday - Friday: 7am - 8pm</li>
+                        <li><i class="fas fa-clock"></i> Saturday: 7am - 9pm</li>
+                        <li><i class="fas fa-clock"></i> Sunday: 7am - 8pm</li>
+                        <li><i class="fas fa-clock"></i> Holidays: 8am - 7pm</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Awards & Recognition</h3>
+                    <ul>
+                        <li><i class="fas fa-trophy"></i> Best Bakery 2023 - Jaffna</li>
+                        <li><i class="fas fa-shield-alt"></i> Food Safety Certified</li>
+                        <li><i class="fas fa-star"></i> 5-Star Hygiene Rating</li>
+                        <li><i class="fas fa-award"></i> Customer Choice Award 2024</li>
+                        <li><i class="fas fa-medal"></i> Sustainable Business Award</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2004-2025 Baker Best Artisan Bakery. All rights reserved. | Crafted with <i class="fas fa-heart"></i> in Jaffna</p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #AAAAAA;">
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-lock"></i> Privacy Policy</a> | 
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-file-contract"></i> Terms of Service</a> | 
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-sitemap"></i> Sitemap</a> |
+                    <a href="#" style="color: #AAAAAA; text-decoration: none;"><i class="fas fa-cookie-bite"></i> Cookie Policy</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        // Enhanced Loading Animation
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                loadingOverlay.style.opacity = '0';
+                setTimeout(function() {
+                    loadingOverlay.style.display = 'none';
+                    initAnimations();
+                }, 500);
+            }, 1200);
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTopButton.style.display = 'flex';
+            } else {
+                backToTopButton.style.display = 'none';
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Animated Counter
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / speed;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.ceil(current).toLocaleString();
+                        setTimeout(updateCounter, 10);
+                    } else {
+                        counter.textContent = target.toLocaleString();
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Chef Card Animations
+        function initChefAnimations() {
+            const chefCards = document.querySelectorAll('.chef-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, index * 200);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            chefCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        }
+
+        // Initialize animations when elements come into view
+        function initAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('counter-section')) {
+                            animateCounters();
+                            observer.unobserve(entry.target);
+                        }
+                        
+                        if (entry.target.classList.contains('chef-highlight')) {
+                            initChefAnimations();
+                        }
+                        
+                        entry.target.classList.add('animate-in');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            const sections = document.querySelectorAll('.counter-section, .testimonials, .chef-highlight, .highlights');
+            sections.forEach(section => observer.observe(section));
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('navToggle').addEventListener('click', function() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+            this.setAttribute('aria-expanded', nav.classList.contains('active'));
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            const nav = document.getElementById('mainNav');
+            const toggle = document.getElementById('navToggle');
+            
+            if (!nav.contains(e.target) && !toggle.contains(e.target) && nav.classList.contains('active')) {
+                nav.classList.remove('active');
+                toggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Add current year to footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.footer-bottom p');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2025', new Date().getFullYear());
+            }
+        });
+
+        // Create smoke particles
+        function createSmokeParticles() {
+            const smokeContainer = document.getElementById('smokeContainer');
+            if (!smokeContainer) return;
+            
+            smokeContainer.innerHTML = '';
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'smoke-particle';
+                
+                const size = Math.random() * 100 + 50;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 15;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${left}%;
+                    animation-delay: ${delay}s;
+                    animation-duration: ${duration}s;
+                `;
+                
+                smokeContainer.appendChild(particle);
+            }
+        }
+
+        createSmokeParticles();
+        setInterval(createSmokeParticles, 20000);
+
+        // Add hover effect to cards
+        document.querySelectorAll('.card, .chef-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Add parallax effect to hero section
+        // window.addEventListener('scroll', function() {
+        //     const scrolled = window.pageYOffset;
+        //     const hero = document.querySelector('.hero');
+        //     if (hero) {
+        //         hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+        //     }
+        // });
+
+        // Chef social media interaction
+        document.querySelectorAll('.chef-social a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const platform = this.querySelector('i').className.split(' ')[1];
+                const chefName = this.closest('.chef-card').querySelector('h3').textContent;
+                
+                alert(`Following ${chefName} on ${platform.replace('fa-', '').replace('-', ' ')}!`);
+            });
+        });
+    </script>
+</body>
+</html>
